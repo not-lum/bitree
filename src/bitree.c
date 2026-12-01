@@ -38,7 +38,6 @@ BiTreeStatus bt_create(bitree_elem_t value, Node **out_root) {
     return BITREE_OK;
 }
 
-// TODO: rewrite via bt_walk:
 void bt_destroy(Node *node) {
     if (node == NULL)
         return;

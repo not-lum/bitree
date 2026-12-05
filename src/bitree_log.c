@@ -147,10 +147,12 @@ LogStatus bt_init_logger(const char *dirname, BtLogger *logger) {
 }
 
 void bt_destroy_logger(BtLogger *logger) { // TODO: maybe rename to bt_close_logger
+    ON_BT_DEBUG(
     if (logger == NULL) return;
 
     fclose(logger->log_file);
     *logger = (BtLogger){};
+    )
 }
 
 static void bt_log_status(FILE *log_file, BtStatus status) {

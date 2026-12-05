@@ -146,7 +146,7 @@ LogStatus bt_init_logger(const char *dirname, BtLogger *logger) {
     return LOG_OK;
 }
 
-void bt_destroy_logger(BtLogger *logger) {
+void bt_destroy_logger(BtLogger *logger) { // TODO: maybe rename to bt_close_logger
     if (logger == NULL) return;
 
     fclose(logger->log_file);

@@ -1,6 +1,4 @@
-// #include "../include/bitree.h"
 #include "../include/dot_api.h"
-#include "../include/dot_theme.h"
 
 #include <stdio.h>
 #include <assert.h>
@@ -33,8 +31,7 @@ void init_normal_node(FILE *dot_file, Node *node, bitree_elem_t label) {
     
     fprintf(dot_file, "node_%p[label=\"{ ", node);
     BT_DOT_SER_ELEM(label, dot_file);
-    fprintf(dot_file, " | address: %p | { left: %p | right: %p }",
-            node, node->left, node->right);
+    fprintf(dot_file, " | address: %p", node);
 
     #ifdef BT_USE_PARENT_FIELD
     fprintf(dot_file, " | parent: %p ", node->parent);
@@ -54,10 +51,10 @@ void connect_nodes(FILE *dot_file, const Node *first,
     if (style != NULL) fprintf(dot_file, "style=\"%s\", ", style);
 
     if (second == first->right) {
-        fputs("label=yes];\n", dot_file);
+        fputs("label=\"" DOT_RIGHT_ARROW_LABEL "\"];\n", dot_file);
         fprintf(dot_file, "node_%p[fillcolor=\"" RIGHT_NODE_FILLCOLOR "\"];", second);
     } else if (second == first->left) {
-        fputs("label=no];\n", dot_file);
+        fputs("label=\"" DOT_LEFT_ARROW_LABEL "\"];\n", dot_file);
         fprintf(dot_file, "node_%p[fillcolor=\"" LEFT_NODE_FILLCOLOR "\"];", second);
     }
 }

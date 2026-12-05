@@ -6,3 +6,6 @@
 #define LEFT_NODE_FILLCOLOR       "#C0C0FF"
 #define NODE_SHAPE                "Mrecord"
 #define NODE_STYLE                "filled"
+
+#define DOT_RIGHT_ARROW_LABEL     "yes"
+#define DOT_LEFT_ARROW_LABEL      "no"

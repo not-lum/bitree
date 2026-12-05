@@ -1,0 +1,11 @@
+#define NODE_FONTNAME             "monospace"
+#define EDGE_FONTNAME             "monospace bold"
+#define NODE_FILLCOLOR            "#C0D0C0"
+#define EMPTY_NODE_FILLCOLOR      "#C0C0C0"
+#define RIGHT_NODE_FILLCOLOR      "#FAF0C0"
+#define LEFT_NODE_FILLCOLOR       "#C0C0FF"
+#define NODE_SHAPE                "Mrecord"
+#define NODE_STYLE                "filled"
+
+#define DOT_RIGHT_ARROW_LABEL     ""
+#define DOT_LEFT_ARROW_LABEL      ""

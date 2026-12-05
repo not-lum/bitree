@@ -3,7 +3,7 @@
 #include <stdio.h>
 
 #define BT_USE_PARENT_FIELD
-#define BITREE_DEBUG
+#define BT_DEBUG
 typedef char* bitree_elem_t;
 
 #define BT_DESTROY_ELEM destroy_str

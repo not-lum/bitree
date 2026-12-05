@@ -4,14 +4,14 @@
 #include <ctype.h>
 
 
-BiTreeStatus bt_serialize(Node *root,
-                          FILE *out_file) {
+BtStatus bt_serialize(Node *root,
+                      FILE *out_file) {
     assert(root != NULL);
     assert(out_file != NULL);
 
     bt_print(root, BT_PREORDER, out_file);
     
-    return BITREE_OK;
+    return BT_OK;
 }
 
 static size_t count_whitespaces(char *str) {
@@ -26,7 +26,7 @@ static size_t count_whitespaces(char *str) {
     return counter;
 }
 
-static BiTreeStatus bt_deserialize_body(char *buff, size_t *counter,
+static BtStatus bt_deserialize_body(char *buff, size_t *counter,
                                         Node **out_node) {
     assert(buff != NULL);
     assert(counter != NULL);
@@ -34,12 +34,12 @@ static BiTreeStatus bt_deserialize_body(char *buff, size_t *counter,
     
     *counter += count_whitespaces(buff + *counter);
 
-    BiTreeStatus status = 0;
+    BtStatus status = 0;
 
     if (buff[*counter] == '(') {
         if (*out_node == NULL) {
             status = bt_create((bitree_elem_t){}, out_node);
-            if (status != BITREE_OK) return status;
+            if (status != BT_OK) return status;
         }
 
         (*counter)++;
@@ -51,11 +51,11 @@ static BiTreeStatus bt_deserialize_body(char *buff, size_t *counter,
 
         // fprintf(stderr, "LEFT recursion:\n");
         status = bt_deserialize_body(buff, counter, &(*out_node)->left);
-        if (status != BITREE_OK) return status;
+        if (status != BT_OK) return status;
 
         // fprintf(stderr, "RIGHT recursion:\n");
         status = bt_deserialize_body(buff, counter, &(*out_node)->right);
-        if (status != BITREE_OK) return status;
+        if (status != BT_OK) return status;
 
         #ifdef BT_USE_PARENT_FIELD
         if ((*out_node)->left != NULL)  (*out_node)->left->parent  = *out_node;
@@ -66,14 +66,14 @@ static BiTreeStatus bt_deserialize_body(char *buff, size_t *counter,
     } else if (buff[*counter] != '\0') {
         (*counter)++;
         status = bt_deserialize_body(buff, counter, out_node);
-        if (status != BITREE_OK) return status;
+        if (status != BT_OK) return status;
     }
 
-    return BITREE_OK;
+    return BT_OK;
 }
 
 
-BiTreeStatus bt_deserialize(char *buff, Node **out_node) {
+BtStatus bt_deserialize(char *buff, Node **out_node) {
     assert(buff != NULL);
     assert(out_node != NULL);
 

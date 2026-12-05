@@ -4,7 +4,7 @@
 
 int main() {
     Node *root = NULL;
-    BiTreeStatus status = bt_create(20, &root);
+    BtStatus status = bt_create(20, &root);
     bt_add_right(root, 30, NULL);
     bt_add_left(root, 50, NULL);
 

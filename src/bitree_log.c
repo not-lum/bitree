@@ -67,7 +67,7 @@ static LogStatus gen_time_str(char *buff, const char *fmt, size_t max_size) {
 }
 
 static LogStatus gen_img_filename(BtLogger *logger, char *buff, int max_size) {
-    ON_DEBUG(
+    ON_BT_DEBUG(
     
     assert(logger != NULL);
     assert(buff != NULL);
@@ -86,7 +86,7 @@ static LogStatus gen_img_filename(BtLogger *logger, char *buff, int max_size) {
 } 
 
 static LogStatus gen_dbg_dirname(const char *dirname, char *out_buff, size_t max_size) {
-    ON_DEBUG(
+    ON_BT_DEBUG(
     assert(dirname != NULL);
     assert(out_buff != NULL);
     assert(max_size != 0);
@@ -113,7 +113,7 @@ static LogStatus make_logdir(const char *dirname) {
 
 
 LogStatus bt_init_logger(const char *dirname, BtLogger *logger) {
-    ON_DEBUG(
+    ON_BT_DEBUG(
     assert(dirname != NULL);
 
     LogStatus status = gen_dbg_dirname(dirname, logger->dirname, MAX_DIRNAME_SIZE);
@@ -153,11 +153,11 @@ void bt_destroy_logger(BtLogger *logger) {
     *logger = (BtLogger){};
 }
 
-static void bt_log_status(FILE *log_file, BiTreeStatus status) {
-    ON_DEBUG(
+static void bt_log_status(FILE *log_file, BtStatus status) {
+    ON_BT_DEBUG(
 
     fprintf(log_file, "<h2>BiTree status: ");
-    const char *color = (status == BITREE_OK) ? "green" : "red";
+    const char *color = (status == BT_OK) ? "green" : "red";
 
     fprintf(log_file,
             "<span style=\"color: %s;\">\"%s\"</span></h2>\n",
@@ -167,9 +167,9 @@ static void bt_log_status(FILE *log_file, BiTreeStatus status) {
 }
 
 #define MAX_PATH_TO_IMG_SIZE MAX_IMG_LOGPATH_SIZE + 30
-LogStatus bt_log(Node *node, BtLogger *logger, BiTreeStatus bt_status,
+LogStatus bt_log(Node *node, BtLogger *logger, BtStatus bt_status,
                   const char *funcname, const char *msg) {
-    ON_DEBUG(
+    ON_BT_DEBUG(
     assert(node != NULL);
     assert(logger != NULL);
     assert(funcname != NULL);

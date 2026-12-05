@@ -7,8 +7,7 @@
 
 void destroy_str(bitree_elem_t *value_ptr) {
     assert(value_ptr != NULL);
-    // fprintf(stderr, ">>>>> node->value: " BITREE_ELEM_FMT "\n", *value_ptr);
-
+    
     free(*value_ptr);
 }
 

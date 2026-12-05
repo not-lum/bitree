@@ -1,6 +1,6 @@
 #pragma once
 
-#define BITREE_DEBUG
+#define BT_DEBUG
 typedef char *bitree_elem_t;
 #define BT_DESTROY_ELEM destroy_str
 #define BT_SER_ELEM     ser_str

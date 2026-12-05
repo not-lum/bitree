@@ -13,7 +13,7 @@ typedef enum {
     BT_POSTORDER
 } WalkKind;
 
-BiTreeStatus compile_dot(const char* inp_filename, const char *out_filename);
+BtStatus compile_dot(const char* inp_filename, const char *out_filename);
 void bt_print(Node *root, WalkKind kind, FILE *ctx);
 bool form_cmd(char cmd[MAX_CMD_LEN],
               const char *inp_filename,

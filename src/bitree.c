@@ -5,27 +5,27 @@
 #include <stdio.h>
 
 
-const char *bt_error_str(BiTreeStatus status) {
+const char *bt_error_str(BtStatus status) {
     switch (status) {
-        case BITREE_OK:
+        case BT_OK:
             return "bitree ok";
-        case BITREE_ALLOC_ERROR:
+        case BT_ALLOC_ERROR:
             return "bitree alloc failed";
-        case BITREE_UNABLE_TO_FORM_CMD:
+        case BT_UNABLE_TO_FORM_CMD:
             return "unable to from cmd to compile dot";
-        case BITREE_WALK_STOPPED:
+        case BT_WALK_STOPPED:
             return "walk on tree stopped";
         default:
             return "unknown error";
     }
 }
 
-BiTreeStatus bt_create(bitree_elem_t value, Node **out_root) {
+BtStatus bt_create(bitree_elem_t value, Node **out_root) {
     assert(out_root != NULL);
 
     Node *root = calloc(1, sizeof(Node));
     if (root == NULL)
-        return BITREE_ALLOC_ERROR;
+        return BT_ALLOC_ERROR;
 
     root->value = value;
 
@@ -35,7 +35,7 @@ BiTreeStatus bt_create(bitree_elem_t value, Node **out_root) {
 
     *out_root = root;
 
-    return BITREE_OK;
+    return BT_OK;
 }
 
 void node_destroy(Node *node) {
@@ -60,7 +60,7 @@ void bt_destroy(Node *node) {
     node_destroy(node);
 }
 
-BiTreeStatus bt_connect(Node *parent, BtChildKind ch_kind, Node *child) {
+BtStatus bt_connect(Node *parent, BtChildKind ch_kind, Node *child) {
     assert(parent != NULL);
     assert(child != NULL);
 
@@ -73,23 +73,23 @@ BiTreeStatus bt_connect(Node *parent, BtChildKind ch_kind, Node *child) {
     else
         parent->right = child;
 
-    return BITREE_OK;
+    return BT_OK;
 }
 
-BiTreeStatus bt_connect_left(Node *parent, Node *child) {
+BtStatus bt_connect_left(Node *parent, Node *child) {
     return bt_connect(parent, BT_LEFT_CHILD, child);
 }
 
-BiTreeStatus bt_connect_right(Node *parent, Node *child) {
+BtStatus bt_connect_right(Node *parent, Node *child) {
     return bt_connect(parent, BT_RIGHT_CHILD, child);
 }
 
-BiTreeStatus bt_add(Node *parent, BtChildKind kind, bitree_elem_t value, Node **out_child) {
+BtStatus bt_add(Node *parent, BtChildKind kind, bitree_elem_t value, Node **out_child) {
     assert(parent != NULL);
 
     Node *new_node = calloc(1, sizeof(Node));
     if (new_node == NULL)
-        return BITREE_ALLOC_ERROR;
+        return BT_ALLOC_ERROR;
 
     new_node->value = value;
 
@@ -105,7 +105,7 @@ BiTreeStatus bt_add(Node *parent, BtChildKind kind, bitree_elem_t value, Node **
     if (out_child != NULL)
         *out_child = new_node;
 
-    return BITREE_OK;
+    return BT_OK;
 }
 
 
@@ -126,11 +126,11 @@ Node *bt_get_right(Node *node) {
     return bt_get_child(node, BT_RIGHT_CHILD);
 }
 
-BiTreeStatus bt_add_right(Node *node, bitree_elem_t value, Node **out_child) {
+BtStatus bt_add_right(Node *node, bitree_elem_t value, Node **out_child) {
     return bt_add(node, BT_RIGHT_CHILD, value, out_child);
 }
 
-BiTreeStatus bt_add_left(Node *node, bitree_elem_t value, Node **out_child) {
+BtStatus bt_add_left(Node *node, bitree_elem_t value, Node **out_child) {
     return bt_add(node, BT_LEFT_CHILD, value, out_child);
 }
 
@@ -140,30 +140,30 @@ void bt_change(Node *node, bitree_elem_t value) {
     node->value = value;
 }
 
-BiTreeStatus bt_walk(Node *node, bt_walk_func_t func, void *ctx) {
+BtStatus bt_walk(Node *node, bt_walk_func_t func, void *ctx) {
     assert(func != NULL);
 
     if (node == NULL) {
         func(node, BT_EMPTY, ctx);
-        return BITREE_OK;
+        return BT_OK;
     }
 
     if (func(node, BT_ENTER, ctx))
-        return BITREE_WALK_STOPPED;
+        return BT_WALK_STOPPED;
 
-    if (bt_walk(node->left, func, ctx) != BITREE_OK)
-        return BITREE_WALK_STOPPED;
+    if (bt_walk(node->left, func, ctx) != BT_OK)
+        return BT_WALK_STOPPED;
 
     if (func(node, BT_IN, ctx))
-        return BITREE_WALK_STOPPED;
+        return BT_WALK_STOPPED;
 
-    if (bt_walk(node->right, func, ctx) != BITREE_OK)
-        return BITREE_WALK_STOPPED;
+    if (bt_walk(node->right, func, ctx) != BT_OK)
+        return BT_WALK_STOPPED;
 
     if (func(node, BT_LEAVE, ctx))
-        return BITREE_WALK_STOPPED;
+        return BT_WALK_STOPPED;
 
-    return BITREE_OK;
+    return BT_OK;
 }
 
 bool node_is_leaf(Node *node) {

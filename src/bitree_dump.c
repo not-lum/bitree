@@ -25,16 +25,16 @@ bool form_cmd(char cmd[MAX_CMD_LEN],
     return true;
 }
 
-BiTreeStatus compile_dot(const char* inp_filename, const char *out_filename) {
+BtStatus compile_dot(const char* inp_filename, const char *out_filename) {
     assert(inp_filename != NULL);
     assert(out_filename != NULL);
 
     char cmd[MAX_CMD_LEN] = {};
     if (form_cmd(cmd, inp_filename, out_filename)) {
         system(cmd);
-        return BITREE_OK;
+        return BT_OK;
     } else
-        return BITREE_UNABLE_TO_FORM_CMD;
+        return BT_UNABLE_TO_FORM_CMD;
 }
 
 static bool bt_preorder_print(Node *node, BtWalkState state, void *ctx) {
@@ -167,5 +167,5 @@ void bt_dump_to_img(Node *root, const char *filename) {
     bt_dump_to_dot(root, dot_file);
     fclose(dot_file);
 
-    BiTreeStatus bt_status = compile_dot(DOT_FILENAME, filename); // TODO: error handling
+    BtStatus bt_status = compile_dot(DOT_FILENAME, filename); // TODO: error handling
 }

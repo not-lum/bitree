@@ -6,21 +6,21 @@
 
 int main() {
     Node *root = NULL;
-    BiTreeStatus status = bt_create(50, &root);
-    if (status != BITREE_OK) fprintf(stderr, "Error: %s", bt_error_str(status));
+    BtStatus status = bt_create(50, &root);
+    if (status != BT_OK) fprintf(stderr, "Error: %s", bt_error_str(status));
 
     status = bt_add_left(root, 10, NULL);
-    if (status != BITREE_OK) fprintf(stderr, "Error: %s", bt_error_str(status));
+    if (status != BT_OK) fprintf(stderr, "Error: %s", bt_error_str(status));
 
     Node *node = NULL;
     status = bt_add_right(root, 70, &node);
-    if (status != BITREE_OK) fprintf(stderr, "Error: %s", bt_error_str(status));
+    if (status != BT_OK) fprintf(stderr, "Error: %s", bt_error_str(status));
 
     status = bt_add_left(node, 60, NULL);
-    if (status != BITREE_OK) fprintf(stderr, "Error: %s", bt_error_str(status));
+    if (status != BT_OK) fprintf(stderr, "Error: %s", bt_error_str(status));
 
     status = bt_add_right(node, 80, &node);
-    if (status != BITREE_OK) fprintf(stderr, "Error: %s", bt_error_str(status));
+    if (status != BT_OK) fprintf(stderr, "Error: %s", bt_error_str(status));
 
     FILE *dot_file = fopen(DOT_FILENAME, "w");
 
@@ -29,7 +29,7 @@ int main() {
     fclose(dot_file);
 
     status = compile_dot(DOT_FILENAME, IMG_FILENAME);
-    if (status != BITREE_OK) fprintf(stderr, "Error: %s", bt_error_str(status));
+    if (status != BT_OK) fprintf(stderr, "Error: %s", bt_error_str(status));
 
     fputs("preorder: ", stdout);
     bt_print(root, BT_PREORDER, stdout);

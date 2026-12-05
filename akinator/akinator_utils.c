@@ -48,8 +48,8 @@ static AkiStatus aki_load_db(AkiContext *ctx) {
     if (f_status != FS_OK)
         return AKI_CANNOT_LOAD_FILE;
 
-    BiTreeStatus bt_status = bt_deserialize((char *)l_file.content, &ctx->root);
-    if (bt_status != BITREE_OK)
+    BtStatus bt_status = bt_deserialize((char *)l_file.content, &ctx->root);
+    if (bt_status != BT_OK)
         return AKI_TREE_DESERIALIZATION_FAILED;
 
     destroy_loaded_file(&l_file);
@@ -64,11 +64,11 @@ static AkiStatus aki_save_db(AkiContext *ctx) {
     if (file == NULL)
         return AKI_CANNOT_OPEN_FILE;
 
-    BiTreeStatus status = bt_serialize(ctx->root, file);
+    BtStatus status = bt_serialize(ctx->root, file);
     if (fclose(file) == EOF)
         return AKI_CANNOT_CLOSE_FILE;
 
-    if (status != BITREE_OK)
+    if (status != BT_OK)
         return AKI_TREE_SERIALIZATION_FAILED;   
     
     return AKI_OK;
@@ -145,8 +145,8 @@ static AkiStatus aki_add_object(Node *parent, BtChildKind ch_kind, AkiContext *c
     if (status != AKI_OK) return status;
 
     
-    BiTreeStatus bt_status = bt_add(parent, ch_kind, line, NULL);
-    if (bt_status != BITREE_OK) return AKI_TREE_ERROR;
+    BtStatus bt_status = bt_add(parent, ch_kind, line, NULL);
+    if (bt_status != BT_OK) return AKI_TREE_ERROR;
 
     printf("Added '%s'!\n", line);
 
@@ -174,11 +174,11 @@ static AkiStatus aki_present_guess(Node *parent, BtChildKind ch_kind) {
         
         bt_change(guessed_obj, diff_str);
     
-        BiTreeStatus bt_status = bt_add_right(guessed_obj, new_obj_name, NULL);
-        if (bt_status != BITREE_OK) return AKI_TREE_ERROR;
+        BtStatus bt_status = bt_add_right(guessed_obj, new_obj_name, NULL);
+        if (bt_status != BT_OK) return AKI_TREE_ERROR;
 
         bt_status = bt_add_left(guessed_obj, guessed_obj_name, NULL);
-        if (bt_status != BITREE_OK) return AKI_TREE_ERROR;
+        if (bt_status != BT_OK) return AKI_TREE_ERROR;
     }
 
     return AKI_OK;

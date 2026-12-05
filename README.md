@@ -155,11 +155,7 @@ static char *deser_int(char *buff, bitree_elem_t *value) {
 ```c
 #include "include/bitree_dump.h"
 
-FILE *dot_file = fopen("/tmp/tree_dump.dot", "w");
-bt_dump_to_dot(root, dot_file);
-fclose(dot_file);
-
-compile_dot("/tmp/tree_dump.dot", "tree_visualized.png");
+bt_dump_to_img(node, img_filename);
 ```
 
 ## Компиляция и запуск

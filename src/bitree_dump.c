@@ -157,3 +157,15 @@ void bt_dump_to_dot(Node *root, FILE *dot_file) {
 
     end_digraph(dot_file);
 }
+
+#define DOT_FILENAME "/tmp/bitree_dump.dot"
+void bt_dump_to_img(Node *root, const char *filename) {
+    assert(root != NULL);
+    assert(filename != NULL);
+
+    FILE *dot_file = fopen(DOT_FILENAME, "w");
+    bt_dump_to_dot(root, dot_file);
+    fclose(dot_file);
+
+    BiTreeStatus bt_status = compile_dot(DOT_FILENAME, filename); // TODO: error handling
+}

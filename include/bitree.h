@@ -11,6 +11,12 @@
 #   include BITREE_CUSTOM_CFG
 #endif
 
+#ifdef BITREE_DEBUG
+#   define ON_DEBUG(...) __VA_ARGS__
+#else
+#   define ON_DEBUG(...)
+#endif
+
 typedef struct Node {
     bitree_elem_t value;
 

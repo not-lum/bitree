@@ -312,7 +312,6 @@ static AkiStatus aki_print_trailing_path(const char *text, stack_t *stack,
     return AKI_OK;
 }
 
-
 static AkiStatus aki_print_definition(stack_t *path_stk, const char *obj_name) {
     assert(path_stk != NULL);
     assert(obj_name != NULL);

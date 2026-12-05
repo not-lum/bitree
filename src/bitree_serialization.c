@@ -32,11 +32,7 @@ static BiTreeStatus bt_deserialize_body(char *buff, size_t *counter,
     assert(counter != NULL);
     assert(out_node != NULL);
     
-    // fprintf(stderr, "buff before truncating whitespaces: <%s>\n", buff + *counter);
-    // fprintf(stderr, "counter: <%zu>\n", *counter);
-
-    size_t counted_ws = count_whitespaces(buff + *counter);
-    *counter += counted_ws;
+    *counter += count_whitespaces(buff + *counter);
 
     BiTreeStatus status = 0;
 

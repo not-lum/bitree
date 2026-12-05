@@ -19,3 +19,4 @@ bool form_cmd(char cmd[MAX_CMD_LEN],
               const char *inp_filename,
               const char *out_filename);
 void bt_dump_to_dot(Node *root, FILE *ctx);
+void bt_dump_to_img(Node *, const char *);

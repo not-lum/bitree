@@ -1,0 +1,4 @@
+CompileFlags:
+  Add:
+    - '-DBITREE_CUSTOM_CFG="../config/akinator_config.h"'
+    - '-DSECSTACK_CUSTOM_CFG="../../secstack_config.h"'

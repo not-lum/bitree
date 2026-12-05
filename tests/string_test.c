@@ -14,11 +14,11 @@ int main() {
     LogStatus l_status = bt_init_logger("logs", &logger);
     if (l_status != LOG_OK) fprintf(stderr, "Logging error: %s\n", log_error_str(l_status));
 
-    Node *root = NULL;
+    BtNode *root = NULL;
     BtStatus status = bt_create("root", &root);
     BT_LOG(root, &logger, status, "created root");
     
-    Node *left_child = NULL;
+    BtNode *left_child = NULL;
     status = bt_add_left(root, "left", &left_child);
     BT_LOG(root, &logger, status, "added left");
 
@@ -28,7 +28,7 @@ int main() {
     status = bt_add_right(left_child, "right of left of left", NULL);
     BT_LOG(root, &logger, status, "right of left of left");
 
-    Node *right_child = NULL;
+    BtNode *right_child = NULL;
     status = bt_add_right(root, "abracadabra", &right_child);
     BT_LOG(root, &logger, status, "right of left of left");
 

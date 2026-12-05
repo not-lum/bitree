@@ -3,7 +3,7 @@
 
 
 int main() {
-    Node *root = NULL;
+    BtNode *root = NULL;
     BtStatus status = bt_create(20, &root);
     bt_add_right(root, 30, NULL);
     bt_add_left(root, 50, NULL);
@@ -14,7 +14,7 @@ int main() {
     bt_destroy(root);
 
     char buff[] = "(20(50##)(30##))";
-    Node *deserialized = NULL;
+    BtNode *deserialized = NULL;
     bt_deserialize(buff, &deserialized);
 
     bt_serialize(deserialized, stdout);

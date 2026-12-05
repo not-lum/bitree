@@ -25,7 +25,7 @@ typedef struct {
 
 const char *log_error_str(LogStatus status);
 #define BT_LOG(node, logger, status, msg) bt_log((node), (logger), (status), __func__, (msg))
-LogStatus bt_log(Node *node, BtLogger *logger, BtStatus bt_status,
+LogStatus bt_log(BtNode *node, BtLogger *logger, BtStatus bt_status,
                  const char *funcname, const char *msg);
 LogStatus bt_init_logger(const char *dirname, BtLogger *logger);
 void bt_destroy_logger(BtLogger *logger);

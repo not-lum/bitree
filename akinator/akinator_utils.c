@@ -135,7 +135,7 @@ static AkiStatus aki_getline(char **out_buff, const char *prompt, ...) {
     return AKI_OK;
 }
 
-static AkiStatus aki_add_object(Node *parent, BtChildKind ch_kind, AkiContext *ctx) {
+static AkiStatus aki_add_object(BtNode *parent, BtChildKind ch_kind, AkiContext *ctx) {
     assert(parent != NULL);
     assert(ctx != NULL);
 
@@ -154,10 +154,10 @@ static AkiStatus aki_add_object(Node *parent, BtChildKind ch_kind, AkiContext *c
 }
 
 
-static AkiStatus aki_present_guess(Node *parent, BtChildKind ch_kind) {
+static AkiStatus aki_present_guess(BtNode *parent, BtChildKind ch_kind) {
     assert(parent != NULL);
 
-    Node *guessed_obj = bt_get_child(parent, ch_kind);
+    BtNode *guessed_obj = bt_get_child(parent, ch_kind);
     char *guessed_obj_name = guessed_obj->value;
 
     AkiAnswer ans = aki_ask(">>> It's \"%s\"", guessed_obj_name);
@@ -202,12 +202,12 @@ static AkiStatus handle_guess_action(AkiContext *ctx) {
 
     assert(ctx != NULL);
 
-    Node *curr = ctx->root;
+    BtNode *curr = ctx->root;
     AkiStatus status = 0;
 
     while (true) {
         AkiAnswer ans = aki_ask("%s", curr->value);
-        Node *next_node = NULL;
+        BtNode *next_node = NULL;
         BtChildKind next_node_kind = -1;
 
         switch (ans) {
@@ -243,7 +243,7 @@ static AkiStatus handle_guess_action(AkiContext *ctx) {
     return AKI_OK;
 }
 
-static bool find_leaf_cb(Node *node, BtWalkState state, void *ctx) {
+static bool find_leaf_cb(BtNode *node, BtWalkState state, void *ctx) {
     assert(ctx != NULL);
 
     if (state != BT_LEAVE)
@@ -259,8 +259,8 @@ static bool find_leaf_cb(Node *node, BtWalkState state, void *ctx) {
     return false;
 }
 
-static AkiStatus aki_find_leaf(Node *node, const char *target,
-                           Node **found_node) {
+static AkiStatus aki_find_leaf(BtNode *node, const char *target,
+                           BtNode **found_node) {
     assert(node != NULL);
     assert(found_node != NULL);
     assert(target != NULL);
@@ -277,7 +277,7 @@ static AkiStatus aki_find_leaf(Node *node, const char *target,
 }
 
 static AkiStatus aki_print_trailing_path(const char *text, stack_t *stack,
-                                         Node *prev, Node *elem) {
+                                         BtNode *prev, BtNode *elem) {
     assert(text != NULL);
     assert(stack != NULL);
     assert(prev != NULL);
@@ -318,16 +318,16 @@ static AkiStatus aki_print_definition(stack_t *path_stk, const char *obj_name) {
 
     StackStatus st_status = 0;
 
-    Node *prev = stack_pop(path_stk, &st_status);
+    BtNode *prev = stack_pop(path_stk, &st_status);
     if (st_status != STACK_OK) return AKI_STACK_ERROR;
 
-    Node *elem = stack_pop(path_stk, &st_status);
+    BtNode *elem = stack_pop(path_stk, &st_status);
     if (st_status != STACK_OK) return AKI_STACK_ERROR;
 
     return aki_print_trailing_path("--- It's: ", path_stk, prev, elem);
 }
 
-static AkiStatus aki_path_to_node(Node *node, stack_t *stack) {
+static AkiStatus aki_path_to_node(BtNode *node, stack_t *stack) {
     assert(node != NULL);
     assert(stack != NULL);
 
@@ -353,7 +353,7 @@ static AkiStatus handle_definition_action(AkiContext *ctx) {
     AkiStatus aki_status = aki_getline(&obj_name, "What's the object you searching for? ");
     if (aki_status != AKI_OK) goto cleanup;
 
-    Node *found_obj = NULL;
+    BtNode *found_obj = NULL;
     aki_status = aki_find_leaf(ctx->root, obj_name, &found_obj);
     if (aki_status != AKI_OK) goto cleanup;
 
@@ -382,7 +382,7 @@ static AkiStatus aki_prompt_path_to_obj(const char *prompt, AkiContext *ctx,
     AkiStatus status = aki_getline(&obj_name, "%s", prompt);
     if (status != AKI_OK) goto cleanup;
 
-    Node *found_obj = NULL;
+    BtNode *found_obj = NULL;
     status = aki_find_leaf(ctx->root, obj_name, &found_obj);
     if (status != AKI_OK) goto cleanup;
 
@@ -405,7 +405,7 @@ static void print_similarity(const char *similarity, bool is_correct) {
 }
 
 static AkiStatus aki_pop_from_two_stacks(stack_t *stack1, stack_t *stack2,
-                                     Node **out_node1, Node **out_node2) {
+                                     BtNode **out_node1, BtNode **out_node2) {
     assert(stack1 != NULL);
     assert(stack2 != NULL);
     assert(out_node1 != NULL);
@@ -427,11 +427,11 @@ static AkiStatus aki_print_comparison(stack_t *stack1, stack_t *stack2) {
 
     fputc('\n', stdout);
 
-    Node *prev1 = NULL, *prev2 = NULL;
+    BtNode *prev1 = NULL, *prev2 = NULL;
     AkiStatus status = aki_pop_from_two_stacks(stack1, stack2, &prev1, &prev2);
     if (status != AKI_OK) return status;
 
-    Node *elem1 = NULL, *elem2 = NULL;
+    BtNode *elem1 = NULL, *elem2 = NULL;
     bool banner_printed = false;
 
     while (!node_is_leaf(prev1) && !node_is_leaf(prev2)) {

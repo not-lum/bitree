@@ -4,7 +4,7 @@
 #include <ctype.h>
 
 
-BtStatus bt_serialize(Node *root,
+BtStatus bt_serialize(BtNode *root,
                       FILE *out_file) {
     assert(root != NULL);
     assert(out_file != NULL);
@@ -27,7 +27,7 @@ static size_t count_whitespaces(char *str) {
 }
 
 static BtStatus bt_deserialize_body(char *buff, size_t *counter,
-                                        Node **out_node) {
+                                        BtNode **out_node) {
     assert(buff != NULL);
     assert(counter != NULL);
     assert(out_node != NULL);
@@ -73,7 +73,7 @@ static BtStatus bt_deserialize_body(char *buff, size_t *counter,
 }
 
 
-BtStatus bt_deserialize(char *buff, Node **out_node) {
+BtStatus bt_deserialize(char *buff, BtNode **out_node) {
     assert(buff != NULL);
     assert(out_node != NULL);
 

@@ -5,14 +5,14 @@
 #define IMG_FILENAME "./a.png"
 
 int main() {
-    Node *root = NULL;
+    BtNode *root = NULL;
     BtStatus status = bt_create(50, &root);
     if (status != BT_OK) fprintf(stderr, "Error: %s", bt_error_str(status));
 
     status = bt_add_left(root, 10, NULL);
     if (status != BT_OK) fprintf(stderr, "Error: %s", bt_error_str(status));
 
-    Node *node = NULL;
+    BtNode *node = NULL;
     status = bt_add_right(root, 70, &node);
     if (status != BT_OK) fprintf(stderr, "Error: %s", bt_error_str(status));
 

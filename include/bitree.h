@@ -17,16 +17,16 @@
 #   define ON_BT_DEBUG(...)
 #endif
 
-typedef struct Node {
+typedef struct BtNode {
     bitree_elem_t value;
 
     #ifdef BT_USE_PARENT_FIELD
-    struct Node *parent;
+    struct BtNode *parent;
     #endif
 
-    struct Node *left;
-    struct Node *right;
-} Node;
+    struct BtNode *left;
+    struct BtNode *right;
+} BtNode;
 
 typedef enum {
     BT_LEFT_CHILD = 0, 
@@ -48,27 +48,27 @@ typedef enum {
     BT_EMPTY
 } BtWalkState;
 
-typedef bool (*bt_walk_func_t)(Node* node, BtWalkState state, void *ctx);
+typedef bool (*bt_walk_func_t)(BtNode* node, BtWalkState state, void *ctx);
 // typedef void (*bt_destroy_elem_func_t)(bitree_elem_t *);
 // typedef void (*bt_deser_elem_func_t)(char *, bitree_elem_t *);
 // typedef void (*bt_ser_elem_func_t)(bitree_elem_t *, char *);
 
 const char *bt_error_str(BtStatus status);
-BtStatus bt_create(bitree_elem_t value, Node **out_root);
-void bt_change(Node *node, bitree_elem_t value);
-void node_destroy(Node *node);
-void bt_destroy(Node *node);
-BtStatus bt_add(Node *node, BtChildKind kind, bitree_elem_t value, Node **out_child);
-BtStatus bt_add_left(Node *node, bitree_elem_t value, Node **);
-BtStatus bt_add_right(Node *node, bitree_elem_t value, Node **);
-BtStatus bt_connect(Node *parent, BtChildKind ch_kind, Node *child);
-BtStatus bt_connect_left(Node *parent, Node *child);
-BtStatus bt_connect_right(Node *parent, Node *child);
-Node *bt_get_child(Node *node, BtChildKind kind);
-Node *bt_get_left(Node *node);
-Node *bt_get_right(Node *node);
-BtStatus bt_walk(Node *node, bt_walk_func_t func, void *ctx);
-bool node_is_leaf(Node *node);
+BtStatus bt_create(bitree_elem_t value, BtNode **out_root);
+void bt_change(BtNode *node, bitree_elem_t value);
+void node_destroy(BtNode *node);
+void bt_destroy(BtNode *node);
+BtStatus bt_add(BtNode *node, BtChildKind kind, bitree_elem_t value, BtNode **out_child);
+BtStatus bt_add_left(BtNode *node, bitree_elem_t value, BtNode **);
+BtStatus bt_add_right(BtNode *node, bitree_elem_t value, BtNode **);
+BtStatus bt_connect(BtNode *parent, BtChildKind ch_kind, BtNode *child);
+BtStatus bt_connect_left(BtNode *parent, BtNode *child);
+BtStatus bt_connect_right(BtNode *parent, BtNode *child);
+BtNode *bt_get_child(BtNode *node, BtChildKind kind);
+BtNode *bt_get_left(BtNode *node);
+BtNode *bt_get_right(BtNode *node);
+BtStatus bt_walk(BtNode *node, bt_walk_func_t func, void *ctx);
+bool node_is_leaf(BtNode *node);
 
-BtStatus bt_serialize(Node *root, FILE *out_file);
-BtStatus bt_deserialize(char *buff, Node **out_node);
+BtStatus bt_serialize(BtNode *root, FILE *out_file);
+BtStatus bt_deserialize(char *buff, BtNode **out_node);

@@ -167,7 +167,7 @@ static void bt_log_status(FILE *log_file, BtStatus status) {
 }
 
 #define MAX_PATH_TO_IMG_SIZE MAX_IMG_LOGPATH_SIZE + 30
-LogStatus bt_log(Node *node, BtLogger *logger, BtStatus bt_status,
+LogStatus bt_log(BtNode *node, BtLogger *logger, BtStatus bt_status,
                   const char *funcname, const char *msg) {
     ON_BT_DEBUG(
     assert(node != NULL);

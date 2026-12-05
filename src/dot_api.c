@@ -26,7 +26,7 @@ void set_default_style(FILE *dot_file) {
           , dot_file);
 }
 
-void init_normal_node(FILE *dot_file, Node *node, bitree_elem_t label) {
+void init_normal_node(FILE *dot_file, BtNode *node, bitree_elem_t label) {
     assert(dot_file != NULL);
     
     fprintf(dot_file, "node_%p[label=\"{ ", node);
@@ -40,8 +40,8 @@ void init_normal_node(FILE *dot_file, Node *node, bitree_elem_t label) {
     fputs("}\"];\n", dot_file);
 }
 
-void connect_nodes(FILE *dot_file, const Node *first,
-                  const Node *second, const char *style) {
+void connect_nodes(FILE *dot_file, const BtNode *first,
+                  const BtNode *second, const char *style) {
     assert(dot_file != NULL);
     assert(first != NULL);
     assert(second != NULL);

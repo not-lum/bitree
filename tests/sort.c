@@ -8,15 +8,15 @@
 #define IMG_FILENAME "./a.png"
 #define MAX_TRAVELS 1000
 
-BtStatus place_node(Node *, int);
-BtStatus tree_sort(int [], size_t, Node **);
-void inorder_walk(Node *, int [], size_t *);
+BtStatus place_node(BtNode *, int);
+BtStatus tree_sort(int [], size_t, BtNode **);
+void inorder_walk(BtNode *, int [], size_t *);
 
 int main() {
     int arr1[] = {8, 4, 4, 4, 4, 5, 432, 321, 3334, 55, -1, 8, 9};
     const size_t arr1_len = sizeof(arr1)/sizeof(arr1[0]);
 
-    Node *root = NULL;
+    BtNode *root = NULL;
     BtStatus status = tree_sort(arr1, arr1_len, &root);
     if (status != BT_OK)
         fprintf(stderr, "Error while sorting tree: %s\n", bt_error_str(status));
@@ -38,12 +38,12 @@ int main() {
     bt_destroy(root);
 }
 
-BtStatus tree_sort(int arr[], size_t len, Node **out_root) {
+BtStatus tree_sort(int arr[], size_t len, BtNode **out_root) {
     assert(arr != NULL);
     assert(out_root != NULL);
     assert(len > 0);
 
-    Node *root = NULL;
+    BtNode *root = NULL;
     BtStatus status = bt_create(arr[0], &root);
     if (status != BT_OK)
         return status;
@@ -62,7 +62,7 @@ BtStatus tree_sort(int arr[], size_t len, Node **out_root) {
     return BT_OK;
 }
 
-BtStatus place_node(Node *node, int val) {
+BtStatus place_node(BtNode *node, int val) {
     assert(node != NULL);
 
     for (size_t i = 0; i < MAX_TRAVELS; i++) { // TODO: wanna rename i to _
@@ -86,7 +86,7 @@ BtStatus place_node(Node *node, int val) {
     return BT_ERROR;
 } 
 
-void inorder_walk(Node *node, int arr[], size_t *counter) {
+void inorder_walk(BtNode *node, int arr[], size_t *counter) {
     assert(node != NULL);
 
     if (node->left != NULL)

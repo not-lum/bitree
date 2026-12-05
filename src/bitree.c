@@ -20,10 +20,10 @@ const char *bt_error_str(BtStatus status) {
     }
 }
 
-BtStatus bt_create(bitree_elem_t value, Node **out_root) {
+BtStatus bt_create(bitree_elem_t value, BtNode **out_root) {
     assert(out_root != NULL);
 
-    Node *root = calloc(1, sizeof(Node));
+    BtNode *root = calloc(1, sizeof(BtNode));
     if (root == NULL)
         return BT_ALLOC_ERROR;
 
@@ -38,14 +38,14 @@ BtStatus bt_create(bitree_elem_t value, Node **out_root) {
     return BT_OK;
 }
 
-void node_destroy(Node *node) {
+void node_destroy(BtNode *node) {
     if (node == NULL) return;
 
     BT_DESTROY_ELEM(&node->value);
     free(node);
 }
 
-void bt_destroy(Node *node) {
+void bt_destroy(BtNode *node) {
     if (node == NULL)
         return;
     // fprintf(stderr, ">>>>> node_addr: %p\n", node);
@@ -60,7 +60,7 @@ void bt_destroy(Node *node) {
     node_destroy(node);
 }
 
-BtStatus bt_connect(Node *parent, BtChildKind ch_kind, Node *child) {
+BtStatus bt_connect(BtNode *parent, BtChildKind ch_kind, BtNode *child) {
     assert(parent != NULL);
     assert(child != NULL);
 
@@ -76,18 +76,18 @@ BtStatus bt_connect(Node *parent, BtChildKind ch_kind, Node *child) {
     return BT_OK;
 }
 
-BtStatus bt_connect_left(Node *parent, Node *child) {
+BtStatus bt_connect_left(BtNode *parent, BtNode *child) {
     return bt_connect(parent, BT_LEFT_CHILD, child);
 }
 
-BtStatus bt_connect_right(Node *parent, Node *child) {
+BtStatus bt_connect_right(BtNode *parent, BtNode *child) {
     return bt_connect(parent, BT_RIGHT_CHILD, child);
 }
 
-BtStatus bt_add(Node *parent, BtChildKind kind, bitree_elem_t value, Node **out_child) {
+BtStatus bt_add(BtNode *parent, BtChildKind kind, bitree_elem_t value, BtNode **out_child) {
     assert(parent != NULL);
 
-    Node *new_node = calloc(1, sizeof(Node));
+    BtNode *new_node = calloc(1, sizeof(BtNode));
     if (new_node == NULL)
         return BT_ALLOC_ERROR;
 
@@ -109,7 +109,7 @@ BtStatus bt_add(Node *parent, BtChildKind kind, bitree_elem_t value, Node **out_
 }
 
 
-Node *bt_get_child(Node *node, BtChildKind kind) {
+BtNode *bt_get_child(BtNode *node, BtChildKind kind) {
     assert(node != NULL);
 
     if (kind == BT_LEFT_CHILD)
@@ -118,29 +118,29 @@ Node *bt_get_child(Node *node, BtChildKind kind) {
         return node->right;
 }
 
-Node *bt_get_left(Node *node) {
+BtNode *bt_get_left(BtNode *node) {
     return bt_get_child(node, BT_LEFT_CHILD);
 }
 
-Node *bt_get_right(Node *node) {
+BtNode *bt_get_right(BtNode *node) {
     return bt_get_child(node, BT_RIGHT_CHILD);
 }
 
-BtStatus bt_add_right(Node *node, bitree_elem_t value, Node **out_child) {
+BtStatus bt_add_right(BtNode *node, bitree_elem_t value, BtNode **out_child) {
     return bt_add(node, BT_RIGHT_CHILD, value, out_child);
 }
 
-BtStatus bt_add_left(Node *node, bitree_elem_t value, Node **out_child) {
+BtStatus bt_add_left(BtNode *node, bitree_elem_t value, BtNode **out_child) {
     return bt_add(node, BT_LEFT_CHILD, value, out_child);
 }
 
-void bt_change(Node *node, bitree_elem_t value) {
+void bt_change(BtNode *node, bitree_elem_t value) {
     assert(node != NULL);
 
     node->value = value;
 }
 
-BtStatus bt_walk(Node *node, bt_walk_func_t func, void *ctx) {
+BtStatus bt_walk(BtNode *node, bt_walk_func_t func, void *ctx) {
     assert(func != NULL);
 
     if (node == NULL) {
@@ -166,7 +166,7 @@ BtStatus bt_walk(Node *node, bt_walk_func_t func, void *ctx) {
     return BT_OK;
 }
 
-bool node_is_leaf(Node *node) {
+bool node_is_leaf(BtNode *node) {
     assert(node != NULL);
 
     if (node->left == NULL && node->right == NULL)

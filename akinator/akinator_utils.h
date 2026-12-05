@@ -8,12 +8,12 @@
 
 typedef struct {
     char db_filename[MAX_FILENAME_LEN];
-    Node *root;
+    BtNode *root;
 } AkiContext;
 
 typedef struct {
     const char *target;
-    Node *found_node;
+    BtNode *found_node;
 } AkiFindContext;
 
 typedef enum {

@@ -37,7 +37,7 @@ BtStatus compile_dot(const char* inp_filename, const char *out_filename) {
         return BT_UNABLE_TO_FORM_CMD;
 }
 
-static bool bt_preorder_print(Node *node, BtWalkState state, void *ctx) {
+static bool bt_preorder_print(BtNode *node, BtWalkState state, void *ctx) {
     assert(ctx != NULL);
 
     FILE *file = (FILE *)ctx;
@@ -60,7 +60,7 @@ static bool bt_preorder_print(Node *node, BtWalkState state, void *ctx) {
     return false;
 }
 
-static bool bt_inorder_print(Node *node, BtWalkState state, void *ctx) {
+static bool bt_inorder_print(BtNode *node, BtWalkState state, void *ctx) {
     assert(ctx != NULL);
 
     FILE *file = (FILE *)ctx;
@@ -83,7 +83,7 @@ static bool bt_inorder_print(Node *node, BtWalkState state, void *ctx) {
     return false;
 }
 
-static bool bt_postorder_print(Node *node, BtWalkState state, void *ctx) {
+static bool bt_postorder_print(BtNode *node, BtWalkState state, void *ctx) {
     assert(ctx != NULL);
 
     FILE *file = (FILE *)ctx;
@@ -106,7 +106,7 @@ static bool bt_postorder_print(Node *node, BtWalkState state, void *ctx) {
     return false;
 }
 
-static bool bt_dot_dump_node(Node *node, BtWalkState state, void *ctx) {
+static bool bt_dot_dump_node(BtNode *node, BtWalkState state, void *ctx) {
     assert(ctx != NULL);
 
     if (state != BT_ENTER)
@@ -129,7 +129,7 @@ static bool bt_dot_dump_node(Node *node, BtWalkState state, void *ctx) {
     return false;
 }
 
-void bt_print(Node *root, WalkKind kind, FILE *ctx) {
+void bt_print(BtNode *root, BtWalkKind kind, FILE *ctx) {
     assert(root != NULL);
     assert(ctx != NULL);
 
@@ -146,7 +146,7 @@ void bt_print(Node *root, WalkKind kind, FILE *ctx) {
     }
 }
 
-void bt_dump_to_dot(Node *root, FILE *dot_file) {
+void bt_dump_to_dot(BtNode *root, FILE *dot_file) {
     assert(root != NULL);
     assert(dot_file != NULL);
 
@@ -159,7 +159,7 @@ void bt_dump_to_dot(Node *root, FILE *dot_file) {
 }
 
 #define DOT_FILENAME "/tmp/bitree_dump.dot"
-void bt_dump_to_img(Node *root, const char *filename) {
+void bt_dump_to_img(BtNode *root, const char *filename) {
     assert(root != NULL);
     assert(filename != NULL);
 

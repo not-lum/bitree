@@ -38,6 +38,13 @@ BiTreeStatus bt_create(bitree_elem_t value, Node **out_root) {
     return BITREE_OK;
 }
 
+void node_destroy(Node *node) {
+    if (node == NULL) return;
+
+    BT_DESTROY_ELEM(&node->value);
+    free(node);
+}
+
 void bt_destroy(Node *node) {
     if (node == NULL)
         return;
@@ -50,9 +57,7 @@ void bt_destroy(Node *node) {
     if (node->right != NULL)
         bt_destroy(node->right);
 
-    BT_DESTROY_ELEM(&node->value);
-
-    free(node);
+    node_destroy(node);
 }
 
 BiTreeStatus bt_connect(Node *parent, BtChildKind ch_kind, Node *child) {

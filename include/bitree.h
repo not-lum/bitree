@@ -50,6 +50,7 @@ typedef bool (*bt_walk_func_t)(Node* node, BtWalkState state, void *ctx);
 const char *bt_error_str(BiTreeStatus status);
 BiTreeStatus bt_create(bitree_elem_t value, Node **out_root);
 void bt_change(Node *node, bitree_elem_t value);
+void node_destroy(Node *node);
 void bt_destroy(Node *node);
 BiTreeStatus bt_add(Node *node, BtChildKind kind, bitree_elem_t value, Node **out_child);
 BiTreeStatus bt_add_left(Node *node, bitree_elem_t value, Node **);

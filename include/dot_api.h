@@ -3,13 +3,6 @@
 #include "../include/bitree.h"
 #include <stdio.h>
 
-// DOT theme
-#ifndef BT_CUSTOM_DOT_THEME
-#   include "../dot_themes/default_theme.h"
-#else
-#   include BT_CUSTOM_DOT_THEME
-#endif
-
 typedef struct {
     const char *fillcolor;
     const char *label;

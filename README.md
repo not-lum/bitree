@@ -10,7 +10,8 @@
 ## Содержание
 1. [Акинатор](#Акинатор)
 2. [Бинарное дерево](#Архитектура-дерева)
-3. [Компиляция и запуск](#Компиляция-и-запуск)
+3. [Система логов](#Система-логов)
+4. [Компиляция и запуск](#Компиляция-и-запуск)
 
 ## Акинатор
 ![img](img/akinator.png)
@@ -27,20 +28,20 @@
 4. Визуализацию БД через `graphviz` 
 
 ## Архитектура дерева
-Структура узла `Node`:
+Структура узла `BtNode`:
 ```c
-typedef struct Node {
+typedef struct BtNode {
     bitree_elem_t value;
 
     #ifdef BT_USE_PARENT_FIELD 
-    struct Node *parent;
+    struct BtNode *parent;
     #endif
 
-    struct Node *left;
-    struct Node *right;
-} Node;
+    struct BtNode *left;
+    struct BtNode *right;
+} BtNode;
 ```
-> Флаг `BT_USE_PARENT_FIELD` не только создаёт соответствующее поле внутри `Node`, но и меняет поведение методов дерева.
+> Флаг `BT_USE_PARENT_FIELD` не только создаёт соответствующее поле внутри `BtNode`, но и меняет поведение методов дерева.
 >
 > Его можно указать как в флагах компиляции через `-DBT_USE_PARENT_FIELD`, так и в конфигурационном `.h` файле, о котором пойдёт речь в разделе **Конфигурация**
 
@@ -52,22 +53,22 @@ API большинства методов интутивно понятен, о�
 ### Архитектура `bt_walk`
 `bt_walk` имеет сигнатуру
 ```c
-BiTreeStatus (Node *node, bt_walk_func_t func, void *ctx)
+BtStatus (BtNode *node, bt_walk_func_t func, void *ctx)
 ```
 и производит рекурсивный обход дерева слева-направо.
 
 Аргумент `node` указывает на начальный узел обхода. `bt_walk` вызывает `func` во время каждого посещения узла (таким образом, для непустого узла `func` вызовется три раза, а для пустого один).
 `func` принимает на вход три аргумента и имеет сигнатуру:
 ```c
-bool (Node* node, BtWalkState state, void *ctx)
+bool (BtNode* node, BtWalkState state, void *ctx)
 ```
 Первый аргумент - узел, который обходится. Второй аргумент - число, которое может быть одним из `BT_ENTER`, `BT_IN`, `BT_LEAVE` в зависимости от того это первое, второе или третье посещение узла соответственно. Или же, если узел пустой (`node == NULL`) функция вызывается с аргументом `BT_EMPTY`. Третий аргумет - указатель на переменную с контекстом, с которым работает `func`.
 
-Помимо этого, `func` должен возвращать `true` или `false` в зависимости от того, нужно ли прервать на текущий момент обход или нет соответственно. Если обход был остановлен таким образом, `bt_walk` вернёт статус `BITREE_WALK_STOPPED`. Иначе вернётся `BITREE_OK`. С помощью этого, можно реализовывать поиск по дереву.
+Помимо этого, `func` должен возвращать `true` или `false` в зависимости от того, нужно ли прервать на текущий момент обход или нет соответственно. Если обход был остановлен таким образом, `bt_walk` вернёт статус `BT_WALK_STOPPED`. Иначе вернётся `BT_OK`. С помощью этого, можно реализовывать поиск по дереву.
 
 Это пример реализации распечатки (сериализации) дерева с помощью `bt_walk`:
 ```c
-static bool bt_preorder_print(Node *node, BtWalkState state, void *ctx) {
+static bool bt_preorder_print(BtNode *node, BtWalkState state, void *ctx) {
     assert(ctx != NULL);
 
     FILE *file = (FILE *)ctx;
@@ -96,9 +97,11 @@ bt_walk(root, &bt_preorder_print, stdout);
 > Данная реализация вдохновлена функцией `twalk` из `tsearch.h` стандратной библиотеки C.
 
 ### Конфигурация
-Дерево полностью поддерживает compile-time полиморфизм. Для того, чтобы оно работало с вашим типом данных вы должны создать конфигурационный `.h` файл и указать при компиляции `-DBITREE_CUSTOM_CFG="path/to/config.h"`. Если  же `BITREE_CUSTOM_CFG` не задан, то дерево будет по умолчанию использовать конфигурацию для типа `int`.
+Дерево полностью поддерживает compile-time полиморфизм. Для того, чтобы оно работало с вашим типом данных вы должны создать конфигурационный `.h` файл и указать при компиляции `-DBT_CUSTOM_CFG="path/to/config.h"`. Если  же `BT_CUSTOM_CFG` не задан, то дерево будет по умолчанию использовать конфигурацию для типа `int`.
 
 Конфигурация должна содержать:
+* `#define BT_DEBUG` - включает/отключает логи
+* `#define BT_CUSTOM_DOT_THEME` - путь до заголовочного файла с темой графического дампа. По умолчанию используется `dot_theme/default_theme.h`
 * `typedef <your_type> bitree_elem_t;` - где `<your_type>` нужно заменить на нужный тип
 * `#define BT_USE_PARENT_FIELD` - если вам нужно поле `parent` в узлах дерева 
 
@@ -115,8 +118,10 @@ bt_walk(root, &bt_preorder_print, stdout);
 Например, конфиг по умолчанию `config/default_config.h` выглядит так:
 
 ```c
-typedef int bitree_elem_t;
+#pragma once
 
+#define BT_DEBUG
+typedef int bitree_elem_t;
 #define BT_DESTROY_ELEM destroy_int
 #define BT_SER_ELEM     ser_int
 #define BT_DOT_SER_ELEM ser_int
@@ -129,7 +134,6 @@ static void destroy_int(bitree_elem_t *) {}
 
 static void ser_int(bitree_elem_t value, FILE *file) {
     assert(file != NULL);
-
     fprintf(file, "%d", value);
 }
 
@@ -148,6 +152,8 @@ static char *deser_int(char *buff, bitree_elem_t *value) {
 
 Дерево поддерживает графический дамп через `graphviz`. Программа вызывает утилиту `dot` и передаёт ей файл с описанием дерева в синтаксисе `dot`.
 
+Имеется возможность использовать различные темы для дампа. По умолчанию используется `dot_themes/default_theme.h`, путь до файла с кастомной темой можной указать через `BT_CUSTOM_DOT_THEME` - в файле конфига или через флаг компиляции. 
+
 Пример дампа:
 ![dump example](img/dump_example.png)
 
@@ -156,6 +162,30 @@ static char *deser_int(char *buff, bitree_elem_t *value) {
 #include "include/bitree_dump.h"
 
 bt_dump_to_img(node, img_filename);
+```
+
+# Система логов
+> Работает, только при флаге `BT_DEBUG`. При выключенном флаге функции становятся пустыми
+Система логов дампит в HTML файл визуализацию дерева вместе с дополнительной информацией.
+
+![tree dump](img/log_example.png)
+
+При инициализации логгера требуется указать папку - в ней будет создаваться подпапка с названием на основе текущего времени, например `2026_12_05_19_26_48`. Там уже создастся файл `log.html` и подпапка `img` с изображениями дерева.
+Пример использования:
+```c
+#include "include/bitree_log.h"
+
+int main() {
+    BtLogger logger = {};
+    bt_init_logger("logs", &logger);
+
+    BtNode *root = NULL;
+    BtStatus status = bt_create("root", &root);
+    BT_LOG(root, &logger, status, "created root");
+
+    bt_destroy_logger(&logger);
+    bt_destroy(root);
+}
 ```
 
 ## Компиляция и запуск

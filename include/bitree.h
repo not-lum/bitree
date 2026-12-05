@@ -11,6 +11,13 @@
 #   include BT_CUSTOM_CFG
 #endif
 
+// DOT theme
+#ifndef BT_CUSTOM_DOT_THEME
+#   include "../dot_themes/default_theme.h"
+#else
+#   include BT_CUSTOM_DOT_THEME
+#endif
+
 #ifdef BT_DEBUG
 #   define ON_BT_DEBUG(...) __VA_ARGS__
 #else
@@ -49,9 +56,6 @@ typedef enum {
 } BtWalkState;
 
 typedef bool (*bt_walk_func_t)(BtNode* node, BtWalkState state, void *ctx);
-// typedef void (*bt_destroy_elem_func_t)(bitree_elem_t *);
-// typedef void (*bt_deser_elem_func_t)(char *, bitree_elem_t *);
-// typedef void (*bt_ser_elem_func_t)(bitree_elem_t *, char *);
 
 const char *bt_error_str(BtStatus status);
 BtStatus bt_create(bitree_elem_t value, BtNode **out_root);

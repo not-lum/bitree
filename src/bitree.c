@@ -40,7 +40,7 @@ BtStatus bt_create(bitree_elem_t value, BtNode **out_root) {
     return BT_OK;
 }
 
-static void node_detach_from_parent(BtNode *node) {
+static void node_attach_to_new_parent_and_detach_from_old(BtNode *node, BtNode *new_parent) {
     assert(node != NULL);
 
     #ifdef BT_USE_PARENT_FIELD
@@ -51,10 +51,17 @@ static void node_detach_from_parent(BtNode *node) {
         else if (node->parent->right == node)
             node->parent->right = NULL;
 
-        node->parent = NULL;
+        node->parent = new_parent;
     #else
         (void)node;
+        (void)new_parent;
     #endif
+}
+
+static void node_detach_from_parent(BtNode *node) {
+    assert(node != NULL);
+
+    node_attach_to_new_parent_and_detach_from_old(node, NULL);
 }
 
 static void node_destroy_no_parent_detach(BtNode *node) {
@@ -68,6 +75,12 @@ void node_destroy(BtNode *node) {
     if (node == NULL) return;
 
     node_detach_from_parent(node);
+
+    #ifdef BT_USE_PARENT_FIELD
+        if (node->left != NULL)  node->left->parent = NULL;
+        if (node->right != NULL) node->right->parent = NULL;
+    #endif
+
     node_destroy_no_parent_detach(node);
 }
 
@@ -91,14 +104,13 @@ BtStatus bt_connect(BtNode *parent, BtChildKind ch_kind, BtNode *child) {
     assert(parent != NULL);
     assert(child != NULL);
 
-    #ifdef BT_USE_PARENT_FIELD
-    child->parent = parent;
-    #endif
+    node_attach_to_new_parent_and_detach_from_old(child, parent);
 
-    if (ch_kind == BT_LEFT_CHILD)
+    if (ch_kind == BT_LEFT_CHILD) {
         parent->left = child;
-    else
+    } else {
         parent->right = child;
+    }
 
     return BT_OK;
 }

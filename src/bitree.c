@@ -105,9 +105,10 @@ void bt_destroy(BtNode *node) {
 
 BtStatus bt_connect(BtNode *parent, BtChildKind ch_kind, BtNode *child) {
     assert(parent != NULL);
-    assert(child != NULL);
+    // child can be NULL
 
-    node_attach_to_new_parent_and_detach_from_old(child, parent);
+    if (child != NULL)
+        node_attach_to_new_parent_and_detach_from_old(child, parent);
 
     if (ch_kind == BT_LEFT_CHILD) {
         parent->left = child;

@@ -44,8 +44,11 @@ static void node_attach_to_new_parent_and_detach_from_old(BtNode *node, BtNode *
     assert(node != NULL);
 
     #ifdef BT_USE_PARENT_FIELD
-        if (node->parent == NULL)
+        if (node->parent == NULL) {
+            node->parent = new_parent;
             return; 
+        }
+
         if (node->parent->left == node)
             node->parent->left = NULL;
         else if (node->parent->right == node)

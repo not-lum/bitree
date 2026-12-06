@@ -40,26 +40,51 @@ BtStatus bt_create(bitree_elem_t value, BtNode **out_root) {
     return BT_OK;
 }
 
-void node_destroy(BtNode *node) {
-    if (node == NULL) return;
+static void node_detach_from_parent(BtNode *node) {
+    assert(node != NULL);
+
+    #ifdef BT_USE_PARENT_FIELD
+        if (node->parent == NULL)
+            return; 
+        if (node->parent->left == node)
+            node->parent->left = NULL;
+        else if (node->parent->right == node)
+            node->parent->right = NULL;
+
+        node->parent = NULL;
+    #else
+        (void)node;
+    #endif
+}
+
+static void node_destroy_no_parent_detach(BtNode *node) {
+    assert(node != NULL);
 
     BT_DESTROY_ELEM(&node->value);
     free(node);
 }
 
+void node_destroy(BtNode *node) {
+    if (node == NULL) return;
+
+    node_detach_from_parent(node);
+    node_destroy_no_parent_detach(node);
+}
+
+static void bt_destroy_recursive(BtNode *node) {
+    if (node == NULL) return;
+
+    bt_destroy_recursive(node->left);
+    bt_destroy_recursive(node->right);
+
+    node_destroy_no_parent_detach(node);
+}
+
 void bt_destroy(BtNode *node) {
-    if (node == NULL)
-        return;
-    // fprintf(stderr, ">>>>> node_addr: %p\n", node);
-    // fprintf(stderr, ">>>>> node_left: %p\n", node->left);
-    // fprintf(stderr, ">>>>> node_right: %p\n", node->right);
+    if (node == NULL) return;
 
-    if (node->left != NULL)
-        bt_destroy(node->left);
-    if (node->right != NULL)
-        bt_destroy(node->right);
-
-    node_destroy(node);
+    node_detach_from_parent(node);
+    bt_destroy_recursive(node);
 }
 
 BtStatus bt_connect(BtNode *parent, BtChildKind ch_kind, BtNode *child) {

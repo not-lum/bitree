@@ -23,8 +23,9 @@ typedef struct {
     size_t img_counter;
 } BtLogger;
 
-const char *log_error_str(LogStatus status);
 #define BT_LOG(node, logger, status, msg) bt_log((node), (logger), (status), __func__, (msg))
+
+const char *log_error_str(LogStatus status);
 LogStatus bt_log(BtNode *node, BtLogger *logger, BtStatus bt_status,
                  const char *funcname, const char *msg);
 LogStatus bt_init_logger(const char *dirname, BtLogger *logger);

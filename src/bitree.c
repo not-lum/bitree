@@ -15,6 +15,8 @@ const char *bt_error_str(BtStatus status) {
             return "unable to from cmd to compile dot";
         case BT_WALK_STOPPED:
             return "walk on tree stopped";
+        case BT_STATUS_NONE:
+            return "no status provided";
         default:
             return "unknown error";
     }

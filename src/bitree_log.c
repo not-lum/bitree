@@ -158,8 +158,14 @@ void bt_destroy_logger(BtLogger *logger) { // TODO: maybe rename to bt_close_log
 static void bt_log_status(FILE *log_file, BtStatus status) {
     ON_BT_DEBUG(
 
-    fprintf(log_file, "<h2>BiTree status: ");
-    const char *color = (status == BT_OK) ? "green" : "red";
+    fputs("<h2>BiTree status: ", log_file);
+
+    const char *color = NULL;
+    switch (status) {
+        case BT_OK:          color = "green"; break;
+        case BT_STATUS_NONE: color = "grey";  break;
+        default:             color = "red";   break;
+    }
 
     fprintf(log_file,
             "<span style=\"color: %s;\">\"%s\"</span></h2>\n",

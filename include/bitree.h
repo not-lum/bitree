@@ -45,7 +45,8 @@ typedef enum {
     BT_ALLOC_ERROR,
     BT_UNABLE_TO_FORM_CMD,
     BT_WALK_STOPPED,
-    BT_ERROR
+    BT_STATUS_NONE,
+    BT_ERROR,
 } BtStatus;
 
 typedef enum {
